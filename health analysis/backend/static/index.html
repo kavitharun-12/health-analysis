@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="MedPlan AI — AI-powered personalized treatment plan generator">
+<title>MedPlan AI — Personalized Treatment Engine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<style>
+/* ═══════════════════════════════════════════════════════════
+   MedPlan AI — Premium Dark Medical UI
+   ═══════════════════════════════════════════════════════════ */
+:root {
+  --bg-primary: #0a0e1a;
+  --bg-secondary: #111827;
+  --bg-card: rgba(17, 24, 39, 0.8);
+  --bg-glass: rgba(255, 255, 255, 0.04);
+  --bg-glass-hover: rgba(255, 255, 255, 0.08);
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --accent-cyan: #06b6d4;
+  --accent-cyan-glow: rgba(6, 182, 212, 0.3);
+  --accent-purple: #8b5cf6;
+  --accent-green: #10b981;
+  --accent-amber: #f59e0b;
+  --accent-red: #ef4444;
+  --border-color: rgba(255, 255, 255, 0.08);
+  --gradient-primary: linear-gradient(135deg, #06b6d4, #8b5cf6);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --shadow-glow: 0 0 30px rgba(6, 182, 212, 0.15);
+  --font: 'Inter', -apple-system, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.6;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Navbar ─────────────────────────────────────────── */
+.navbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  height: 64px; display: flex; align-items: center; justify-content: space-between;
+  padding: 0 2rem;
+  background: rgba(10, 14, 26, 0.88);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border-color);
+}
+.nav-brand {
+  display: flex; align-items: center; gap: 12px;
+  text-decoration: none; color: var(--text-primary);
+}
+.nav-logo {
+  width: 38px; height: 38px; border-radius: var(--radius-md);
+  background: var(--gradient-primary);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; box-shadow: 0 0 20px var(--accent-cyan-glow);
+}
+.nav-title {
+  font-size: 1.2rem; font-weight: 700;
+  background: var(--gradient-primary);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.nav-subtitle { font-size: 0.7rem; color: var(--text-muted); display: block; }
+.nav-links { display: flex; gap: 6px; }
+.nav-links button {
+  padding: 7px 16px; border-radius: var(--radius-sm);
+  background: transparent; border: 1px solid transparent;
+  color: var(--text-secondary); font-size: 0.85rem; font-weight: 500;
+  cursor: pointer; transition: all 0.25s; font-family: var(--font);
+}
+.nav-links button:hover, .nav-links button.active {
+  color: var(--accent-cyan);
+  background: rgba(6, 182, 212, 0.08);
+  border-color: rgba(6, 182, 212, 0.2);
+}
+
+/* ── Layout ─────────────────────────────────────────── */
+.main { padding-top: 84px; padding-bottom: 40px; min-height: 100vh; }
+.container { max-width: 1180px; margin: 0 auto; padding: 0 2rem; }
+.page-header { margin-bottom: 1.5rem; display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1rem; }
+.page-header h2 { font-size: 1.7rem; font-weight: 700; }
+.page-header p { color: var(--text-muted); font-size: 0.9rem; }
+
+/* ── Cards ──────────────────────────────────────────── */
+.card {
+  background: var(--bg-card); border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg); padding: 1.5rem;
+  backdrop-filter: blur(12px); transition: all 0.3s;
+}
+.card:hover { border-color: rgba(6,182,212,0.15); box-shadow: var(--shadow-glow); }
+
+/* ── Stat Grid ──────────────────────────────────────── */
+.stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.25rem; margin-bottom: 2rem; }
+.stat-card {
+  background: linear-gradient(135deg, rgba(6,182,212,0.06), rgba(139,92,246,0.06));
+  border: 1px solid var(--border-color); border-radius: var(--radius-lg);
+  padding: 1.25rem; display: flex; align-items: center; gap: 1rem; transition: all 0.3s;
+}
+.stat-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-glow); }
+.stat-icon { width: 46px; height: 46px; border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; font-size: 22px; }
+.stat-icon.cyan { background: rgba(6,182,212,0.15); }
+.stat-icon.purple { background: rgba(139,92,246,0.15); }
+.stat-icon.green { background: rgba(16,185,129,0.15); }
+.stat-icon.amber { background: rgba(245,158,11,0.15); }
+.stat-value { font-size: 1.5rem; font-weight: 700; line-height: 1.2; }
+.stat-label { font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
+
+/* ── Buttons ────────────────────────────────────────── */
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 9px 20px; border-radius: var(--radius-sm);
+  font-family: var(--font); font-size: 0.85rem; font-weight: 600;
+  cursor: pointer; transition: all 0.25s; text-decoration: none; border: 1px solid transparent;
+}
+.btn-primary { background: var(--gradient-primary); color: white; border: none; box-shadow: 0 0 20px var(--accent-cyan-glow); }
+.btn-primary:hover { box-shadow: 0 0 35px var(--accent-cyan-glow); transform: translateY(-2px); }
+.btn-primary:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+.btn-outline { background: transparent; color: var(--accent-cyan); border: 1px solid rgba(6,182,212,0.3); }
+.btn-outline:hover { background: rgba(6,182,212,0.1); border-color: var(--accent-cyan); }
+.btn-danger { background: rgba(239,68,68,0.12); color: var(--accent-red); border: 1px solid rgba(239,68,68,0.25); }
+.btn-danger:hover { background: rgba(239,68,68,0.22); }
+.btn-sm { padding: 5px 12px; font-size: 0.8rem; }
+.btn-lg { padding: 13px 30px; font-size: 0.95rem; }
+
+/* ── Forms ──────────────────────────────────────────── */
+.form-section {
+  margin-bottom: 1.75rem; padding: 1.5rem;
+  background: var(--bg-glass); border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+}
+.form-section h3 { font-size: 1rem; font-weight: 600; margin-bottom: 1rem; color: var(--accent-cyan); }
+.form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1rem; }
+.form-group { margin-bottom: 1rem; }
+.form-group label { display: block; font-size: 0.82rem; font-weight: 500; color: var(--text-secondary); margin-bottom: 5px; }
+.form-group input, .form-group select, .form-group textarea {
+  width: 100%; padding: 9px 13px;
+  background: var(--bg-glass); border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm); color: var(--text-primary);
+  font-family: var(--font); font-size: 0.88rem; transition: all 0.25s;
+}
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+  outline: none; border-color: var(--accent-cyan);
+  box-shadow: 0 0 0 3px var(--accent-cyan-glow);
+}
+.form-group textarea { resize: vertical; min-height: 70px; }
+
+/* Tag input */
+.tag-wrap {
+  display: flex; flex-wrap: wrap; gap: 6px; padding: 7px;
+  background: var(--bg-glass); border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm); min-height: 40px; align-items: center;
+}
+.tag {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 2px 10px; background: rgba(6,182,212,0.15); color: var(--accent-cyan);
+  border-radius: 20px; font-size: 0.78rem; font-weight: 500;
+}
+.tag button { background: none; border: none; color: var(--accent-cyan); cursor: pointer; font-size: 1rem; opacity: 0.7; }
+.tag button:hover { opacity: 1; }
+.tag-wrap input {
+  border: none; background: none; outline: none; color: var(--text-primary);
+  font-size: 0.84rem; flex: 1; min-width: 110px; padding: 2px 4px; font-family: var(--font);
+}
+
+/* ── Patient Grid ───────────────────────────────────── */
+.patient-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 1.25rem; }
+.patient-card {
+  background: var(--bg-card); border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg); padding: 1.5rem;
+  transition: all 0.3s; cursor: pointer;
+}
+.patient-card:hover { border-color: var(--accent-cyan); box-shadow: var(--shadow-glow); transform: translateY(-3px); }
+.p-name { font-size: 1.05rem; font-weight: 600; margin-bottom: 0.2rem; }
+.p-meta { font-size: 0.78rem; color: var(--text-muted); margin-bottom: 0.6rem; }
+.p-complaint { font-size: 0.82rem; color: var(--text-secondary); padding: 7px 11px; background: var(--bg-glass); border-radius: var(--radius-sm); margin-bottom: 0.75rem; }
+.p-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+
+/* ── Badges ─────────────────────────────────────────── */
+.badge {
+  display: inline-flex; align-items: center; gap: 3px;
+  padding: 2px 9px; border-radius: 20px;
+  font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.3px;
+}
+.badge-cyan { background: rgba(6,182,212,0.15); color: var(--accent-cyan); border: 1px solid rgba(6,182,212,0.25); }
+.badge-red { background: rgba(239,68,68,0.12); color: var(--accent-red); border: 1px solid rgba(239,68,68,0.25); }
+.badge-purple { background: rgba(139,92,246,0.12); color: var(--accent-purple); border: 1px solid rgba(139,92,246,0.25); }
+.badge-green { background: rgba(16,185,129,0.12); color: var(--accent-green); border: 1px solid rgba(16,185,129,0.25); }
+.badge-amber { background: rgba(245,158,11,0.12); color: var(--accent-amber); border: 1px solid rgba(245,158,11,0.25); }
+
+/* ── Tabs ───────────────────────────────────────────── */
+.tabs {
+  display: flex; gap: 4px; margin-bottom: 1.5rem;
+  background: var(--bg-glass); padding: 4px; border-radius: var(--radius-md);
+  border: 1px solid var(--border-color); overflow-x: auto;
+}
+.tab {
+  padding: 9px 18px; border-radius: var(--radius-sm); border: none;
+  background: transparent; color: var(--text-muted); font-size: 0.82rem;
+  font-weight: 500; cursor: pointer; transition: all 0.25s; white-space: nowrap; font-family: var(--font);
+}
+.tab:hover { color: var(--text-primary); background: var(--bg-glass-hover); }
+.tab.active { color: var(--accent-cyan); background: rgba(6,182,212,0.12); }
+
+/* ── Drug/Interaction Cards ─────────────────────────── */
+.drug-card {
+  padding: 1.2rem; margin-bottom: 0.9rem;
+  background: var(--bg-glass); border: 1px solid var(--border-color);
+  border-radius: var(--radius-md); border-left: 3px solid var(--accent-cyan);
+  transition: all 0.3s;
+}
+.drug-card:hover { border-left-color: var(--accent-purple); background: var(--bg-glass-hover); }
+.drug-card h4 { font-size: 0.95rem; font-weight: 600; margin-bottom: 0.4rem; }
+.drug-detail { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 0.65rem; margin-top: 0.6rem; }
+.drug-detail-item .label { color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.3px; font-size: 0.68rem; margin-bottom: 1px; }
+.drug-detail-item .value { color: var(--text-primary); font-weight: 500; font-size: 0.85rem; }
+
+.int-card {
+  padding: 1.2rem; margin-bottom: 0.9rem; border-radius: var(--radius-md); border: 1px solid;
+}
+.int-major { background: rgba(239,68,68,0.04); border-color: rgba(239,68,68,0.25); border-left: 3px solid var(--accent-red); }
+.int-moderate { background: rgba(245,158,11,0.04); border-color: rgba(245,158,11,0.25); border-left: 3px solid var(--accent-amber); }
+.int-minor { background: rgba(16,185,129,0.04); border-color: rgba(16,185,129,0.25); border-left: 3px solid var(--accent-green); }
+
+/* ── Table ──────────────────────────────────────────── */
+.table-wrap { overflow-x: auto; border-radius: var(--radius-lg); border: 1px solid var(--border-color); }
+table { width: 100%; border-collapse: collapse; }
+th { padding: 11px 14px; text-align: left; font-size: 0.73rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; background: var(--bg-glass); border-bottom: 1px solid var(--border-color); }
+td { padding: 11px 14px; font-size: 0.85rem; border-bottom: 1px solid var(--border-color); }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: var(--bg-glass-hover); }
+
+/* ── Loading ────────────────────────────────────────── */
+.loading-overlay {
+  position: fixed; inset: 0; z-index: 200;
+  background: rgba(10,14,26,0.88); backdrop-filter: blur(10px);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.5rem;
+}
+.spinner { width: 56px; height: 56px; border-radius: 50%; border: 3px solid var(--border-color); border-top-color: var(--accent-cyan); border-right-color: var(--accent-purple); animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.loading-text { color: var(--text-secondary); font-size: 0.9rem; text-align: center; line-height: 1.8; }
+.loading-text .hl { color: var(--accent-cyan); font-weight: 600; }
+
+/* ── Empty state ────────────────────────────────────── */
+.empty { text-align: center; padding: 3.5rem 2rem; }
+.empty .icon { font-size: 3.5rem; margin-bottom: 0.8rem; opacity: 0.5; }
+.empty h3 { font-size: 1.2rem; margin-bottom: 0.4rem; }
+.empty p { color: var(--text-muted); margin-bottom: 1.3rem; }
+
+/* ── Ref card ───────────────────────────────────────── */
+.ref-card { padding: 1rem; margin-bottom: 0.7rem; background: var(--bg-glass); border: 1px solid var(--border-color); border-radius: var(--radius-md); transition: all 0.25s; }
+.ref-card:hover { border-color: var(--accent-cyan); }
+.ref-card h4 { font-size: 0.88rem; font-weight: 600; margin-bottom: 0.2rem; }
+.ref-meta { font-size: 0.72rem; color: var(--text-muted); margin-bottom: 0.4rem; }
+.ref-card p { font-size: 0.78rem; color: var(--text-secondary); line-height: 1.5; }
+.ref-card a { color: var(--accent-cyan); text-decoration: none; font-size: 0.78rem; }
+
+/* ── Chart ──────────────────────────────────────────── */
+.chart-wrap { background: var(--bg-glass); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 1.25rem; margin-bottom: 1rem; }
+.chart-wrap h4 { font-size: 0.9rem; margin-bottom: 0.75rem; }
+.chart-wrap canvas { max-height: 220px; }
+
+/* ── Risk grid ──────────────────────────────────────── */
+.risk-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; margin-top: 1rem; }
+.risk-box { padding: 1rem; background: var(--bg-glass); border: 1px solid var(--border-color); border-radius: var(--radius-md); }
+.risk-box h4 { font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 0.6rem; }
+.risk-row { display: flex; justify-content: space-between; padding: 0.4rem 0; border-bottom: 1px solid var(--border-color); font-size: 0.82rem; }
+.risk-row:last-child { border-bottom: none; }
+.risk-label { color: var(--text-muted); }
+.risk-value { color: var(--accent-green); font-weight: 500; }
+
+/* Animations */
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+.fade-in { animation: fadeIn 0.35s ease-out forwards; }
+@keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:0.5; } }
+.pulse { animation: pulse 2s ease-in-out infinite; }
+
+/* Progress bar */
+.progress-bar { height: 10px; background: var(--bg-glass); border-radius: 5px; overflow: hidden; flex: 1; }
+.progress-fill { height: 100%; border-radius: 5px; transition: width 1s ease; }
+
+/* Step dots */
+.steps { display: flex; justify-content: center; gap: 0.5rem; margin-bottom: 2rem; }
+.step-dot { width: 11px; height: 11px; border-radius: 50%; background: var(--border-color); transition: all 0.3s; cursor: pointer; }
+.step-dot.active { background: var(--accent-cyan); box-shadow: 0 0 12px var(--accent-cyan-glow); }
+.step-dot.done { background: var(--accent-green); }
+
+.hidden { display: none !important; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 3px; }
+
+/* Responsive */
+@media (max-width: 768px) {
+  .navbar { padding: 0 1rem; }
+  .nav-links { display: none; }
+  .container { padding: 0 1rem; }
+  .stat-grid { grid-template-columns: repeat(2, 1fr); }
+  .form-row { grid-template-columns: 1fr; }
+  .patient-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ NAVBAR ═══ -->
+<nav class="navbar">
+  <a href="#" class="nav-brand" onclick="showPage('dashboard')">
+    <div class="nav-logo">🧬</div>
+    <div><span class="nav-title">MedPlan AI</span><span class="nav-subtitle">Personalized Treatment Engine</span></div>
+  </a>
+  <div class="nav-links">
+    <button id="nav-dashboard" class="active" onclick="showPage('dashboard')">Dashboard</button>
+    <button id="nav-newpatient" onclick="showPage('form')">New Patient</button>
+  </div>
+</nav>
+
+<main class="main">
+<div class="container">
+
+<!-- ═══════════════════════════════════════════════════════════
+     PAGE: DASHBOARD
+     ═══════════════════════════════════════════════════════════ -->
+<div id="page-dashboard">
+  <div class="page-header">
+    <div><h2>🏥 Patient Dashboard</h2><p>Manage patients and generate AI-powered treatment plans</p></div>
+    <button class="btn btn-primary btn-lg" onclick="showPage('form')">+ New Patient</button>
+  </div>
+  <div class="stat-grid">
+    <div class="stat-card"><div class="stat-icon cyan">👥</div><div><div class="stat-value" id="stat-total">0</div><div class="stat-label">Total Patients</div></div></div>
+    <div class="stat-card"><div class="stat-icon purple">🧬</div><div><div class="stat-value" id="stat-genetic">0</div><div class="stat-label">With Genetic Data</div></div></div>
+    <div class="stat-card"><div class="stat-icon green">📋</div><div><div class="stat-value" id="stat-poly">0</div><div class="stat-label">Polypharmacy Risk</div></div></div>
+    <div class="stat-card"><div class="stat-icon amber">⚡</div><div><div class="stat-value pulse" id="stat-status">—</div><div class="stat-label">System Status</div></div></div>
+  </div>
+  <div id="patient-list"></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     PAGE: PATIENT FORM
+     ═══════════════════════════════════════════════════════════ -->
+<div id="page-form" class="hidden">
+  <div class="page-header">
+    <div><h2>🩺 New Patient Intake</h2><p>Enter patient details for personalized AI treatment planning</p></div>
+  </div>
+
+  <!-- Demo buttons -->
+  <div class="card" style="margin-bottom:1.5rem;padding:1rem 1.5rem">
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      <span style="font-size:0.83rem;color:var(--text-muted);font-weight:500">⚡ Quick Load Demo:</span>
+      <button class="btn btn-outline btn-sm" onclick="loadDemo(0)">Rajesh Kumar</button>
+      <button class="btn btn-outline btn-sm" onclick="loadDemo(1)">Priya Sharma</button>
+      <button class="btn btn-outline btn-sm" onclick="loadDemo(2)">Amitabh Patel</button>
+    </div>
+  </div>
+
+  <!-- Steps -->
+  <div class="steps">
+    <div class="step-dot active" onclick="goStep(0)"></div><span style="font-size:0.7rem;color:var(--accent-cyan);margin-right:8px">Demographics</span>
+    <div style="width:25px;height:1px;background:var(--border-color)"></div>
+    <div class="step-dot" onclick="goStep(1)"></div><span style="font-size:0.7rem;color:var(--text-muted);margin-right:8px">History</span>
+    <div style="width:25px;height:1px;background:var(--border-color)"></div>
+    <div class="step-dot" onclick="goStep(2)"></div><span style="font-size:0.7rem;color:var(--text-muted);margin-right:8px">Labs</span>
+    <div style="width:25px;height:1px;background:var(--border-color)"></div>
+    <div class="step-dot" onclick="goStep(3)"></div><span style="font-size:0.7rem;color:var(--text-muted)">Genetics</span>
+  </div>
+
+  <!-- Step 0 -->
+  <div id="step-0" class="form-section fade-in">
+    <h3>👤 Patient Demographics</h3>
+    <div class="form-row">
+      <div class="form-group"><label>Full Name *</label><input id="f-name" placeholder="e.g. Rajesh Kumar"></div>
+      <div class="form-group"><label>Age *</label><input id="f-age" type="number" placeholder="e.g. 52"></div>
+      <div class="form-group"><label>Sex</label><select id="f-sex"><option>Male</option><option>Female</option><option>Other</option></select></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>Weight (kg)</label><input id="f-weight" placeholder="e.g. 75"></div>
+      <div class="form-group"><label>Height (cm)</label><input id="f-height" placeholder="e.g. 170"></div>
+      <div class="form-group"><label>Blood Type</label><select id="f-blood"><option value="">Select</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>O+</option><option>O-</option><option>AB+</option><option>AB-</option></select></div>
+    </div>
+    <div class="form-group"><label>Chief Complaint *</label><textarea id="f-complaint" rows="3" placeholder="e.g. Type 2 Diabetes with uncontrolled hypertension"></textarea></div>
+  </div>
+
+  <!-- Step 1 -->
+  <div id="step-1" class="form-section hidden fade-in">
+    <h3>📋 Medical History</h3>
+    <div class="form-group"><label>Conditions (press Enter to add)</label><div class="tag-wrap" id="tw-history"><input id="ti-history" placeholder="e.g. Type 2 Diabetes, Hypertension" onkeydown="tagKey(event,'history')"></div></div>
+    <div class="form-group"><label>Current Medications</label><div class="tag-wrap" id="tw-meds"><input id="ti-meds" placeholder="e.g. Metformin 500mg" onkeydown="tagKey(event,'meds')"></div></div>
+    <div class="form-group"><label>Allergies</label><div class="tag-wrap" id="tw-allergies"><input id="ti-allergies" placeholder="e.g. Penicillin, Sulfa" onkeydown="tagKey(event,'allergies')"></div></div>
+  </div>
+
+  <!-- Step 2 -->
+  <div id="step-2" class="form-section hidden fade-in">
+    <h3>🔬 Lab Results</h3>
+    <div class="form-row" id="lab-fields"></div>
+  </div>
+
+  <!-- Step 3 -->
+  <div id="step-3" class="form-section hidden fade-in">
+    <h3>🧬 Genetic Markers</h3>
+    <div class="form-group"><label>Pharmacogenomic Markers (press Enter)</label><div class="tag-wrap" id="tw-genetic"><input id="ti-genetic" placeholder="e.g. CYP2D6 Poor Metabolizer" onkeydown="tagKey(event,'genetic')"></div></div>
+    <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:1.5rem" id="genetic-quick"></div>
+    <h3 style="margin-top:1.5rem">🏃 Lifestyle</h3>
+    <div class="form-row">
+      <div class="form-group"><label>Smoking</label><select id="f-smoking"><option value="false">Non-smoker</option><option value="true">Smoker</option></select></div>
+      <div class="form-group"><label>Alcohol</label><select id="f-alcohol"><option value="none">None</option><option value="occasional">Occasional</option><option value="moderate">Moderate</option><option value="heavy">Heavy</option></select></div>
+      <div class="form-group"><label>Exercise</label><select id="f-exercise"><option value="sedentary">Sedentary</option><option value="light">Light</option><option value="moderate">Moderate</option><option value="active">Active</option></select></div>
+      <div class="form-group"><label>Diet</label><select id="f-diet"><option value="standard">Standard</option><option value="vegetarian">Vegetarian</option><option value="vegan">Vegan</option><option value="low-carb">Low-carb</option><option value="high-carb">High-carb</option><option value="low-sodium">Low-sodium</option></select></div>
+    </div>
+  </div>
+
+  <!-- Nav buttons -->
+  <div style="display:flex;justify-content:space-between;margin-top:1.5rem">
+    <button class="btn btn-outline" id="btn-prev" onclick="prevStep()" disabled>← Previous</button>
+    <button class="btn btn-primary" id="btn-next" onclick="nextStep()">Next →</button>
+    <button class="btn btn-primary btn-lg hidden" id="btn-submit" onclick="submitPatient()">🧠 Create & Generate Plan</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     PAGE: TREATMENT PLAN
+     ═══════════════════════════════════════════════════════════ -->
+<div id="page-plan" class="hidden">
+  <div id="plan-patient-header"></div>
+  <div id="plan-tabs-container" class="hidden">
+    <div class="tabs" id="plan-tabs"></div>
+    <div id="plan-content"></div>
+  </div>
+  <div id="plan-empty" class="hidden"></div>
+</div>
+
+</div>
+</main>
+
+<!-- ═══ LOADING OVERLAY ═══ -->
+<div id="loading-overlay" class="loading-overlay hidden">
+  <div class="spinner"></div>
+  <div class="loading-text">
+    <div class="hl">🧠 AI Treatment Plan Generation</div><br>
+    Analyzing patient profile...<br>Searching PubMed for evidence...<br>Checking drug interactions...<br>Computing outcome predictions...
+  </div>
+</div>
+
+<!-- ═══ TOAST ═══ -->
+<div id="toast" style="position:fixed;top:80px;right:20px;z-index:300;display:flex;flex-direction:column;gap:8px"></div>
+
+<script>
+/* ═══════════════════════════════════════════════════════════
+   MedPlan AI — Frontend Application Logic
+   ═══════════════════════════════════════════════════════════ */
+
+const API = '';  // same origin
+let patients = [];
+let currentPlan = null;
+let currentPatientId = null;
+let formStep = 0;
+
+// Tag data stores
+const tags = { history: [], meds: [], allergies: [], genetic: [] };
+
+// Demo patients
+const DEMOS = [
+  {
+    name:'Rajesh Kumar',age:52,sex:'Male',weight:'82',height:'170',blood_type:'B+',
+    chief_complaint:'Type 2 Diabetes with uncontrolled hypertension',
+    medical_history:['Type 2 Diabetes','Hypertension','Dyslipidemia'],
+    current_medications:['Metformin 500mg','Lisinopril 10mg'],
+    allergies:['Penicillin','Sulfa drugs'],
+    genetic_markers:['CYP2D6 Poor Metabolizer','MTHFR C677T'],
+    lab_results:{HbA1c:8.9,fasting_glucose:210,creatinine:1.1,LDL:165,HDL:38,eGFR:72,BP_systolic:158,BP_diastolic:95,potassium:4.2,ALT:28},
+    lifestyle:{smoking:false,alcohol:'moderate',exercise:'sedentary',diet:'high-carb'}
+  },
+  {
+    name:'Priya Sharma',age:34,sex:'Female',weight:'58',height:'162',blood_type:'O+',
+    chief_complaint:'Newly diagnosed hypothyroidism with anxiety',
+    medical_history:['Hypothyroidism','Generalized Anxiety Disorder','Iron Deficiency Anemia'],
+    current_medications:['Escitalopram 10mg'],
+    allergies:['Ibuprofen'],
+    genetic_markers:['CYP2C19 Intermediate Metabolizer'],
+    lab_results:{TSH:12.5,hemoglobin:10.2,LDL:110,HDL:55,BP_systolic:118,BP_diastolic:72,potassium:3.9},
+    lifestyle:{smoking:false,alcohol:'none',exercise:'moderate',diet:'vegetarian'}
+  },
+  {
+    name:'Amitabh Patel',age:68,sex:'Male',weight:'95',height:'175',blood_type:'A+',
+    chief_complaint:'Chronic heart failure with atrial fibrillation',
+    medical_history:['Heart Failure (NYHA Class II)','Atrial Fibrillation','Type 2 Diabetes','Chronic Kidney Disease Stage 3'],
+    current_medications:['Warfarin 5mg','Metformin 1000mg','Aspirin 75mg','Atorvastatin 40mg'],
+    allergies:['ACE Inhibitors'],
+    genetic_markers:['HLA-B*5801 Positive'],
+    lab_results:{HbA1c:7.8,eGFR:42,creatinine:1.8,LDL:88,BP_systolic:142,BP_diastolic:88,hemoglobin:11.5,potassium:5.1,sodium:136},
+    lifestyle:{smoking:false,alcohol:'none',exercise:'limited',diet:'low-sodium'}
+  }
+];
+
+const LAB_FIELDS = [
+  ['HbA1c','% (e.g. 8.9)'],['fasting_glucose','mg/dL'],['creatinine','mg/dL'],['eGFR','mL/min'],
+  ['LDL','mg/dL'],['HDL','mg/dL'],['BP_systolic','mmHg'],['BP_diastolic','mmHg'],
+  ['ALT','U/L'],['AST','U/L'],['TSH','mIU/L'],['hemoglobin','g/dL'],
+  ['potassium','mEq/L'],['sodium','mEq/L']
+];
+
+const GENETIC_QUICK = ['CYP2D6 Poor Metabolizer','CYP2C19 Intermediate Metabolizer','MTHFR C677T','HLA-B*5801 Positive','BRCA1 Mutation','Factor V Leiden'];
+
+// ── Toast ────────────────────────────────────────────────
+function toast(msg, type='success') {
+  const el = document.createElement('div');
+  el.style.cssText = `padding:10px 18px;border-radius:10px;font-size:0.85rem;font-weight:500;backdrop-filter:blur(10px);border:1px solid var(--border-color);animation:fadeIn 0.3s ease;
+    background:${type==='error'?'rgba(239,68,68,0.15)':'rgba(16,185,129,0.15)'};
+    color:${type==='error'?'var(--accent-red)':'var(--accent-green)'};`;
+  el.textContent = msg;
+  document.getElementById('toast').appendChild(el);
+  setTimeout(() => el.remove(), 3500);
+}
+
+// ── API helpers ──────────────────────────────────────────
+async function apiGet(path) { const r = await fetch(API+path); return r.json(); }
+async function apiPost(path, body) {
+  const r = await fetch(API+path, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body) });
+  if (!r.ok) throw new Error(await r.text());
+  return r.json();
+}
+async function apiDelete(path) { const r = await fetch(API+path, { method:'DELETE' }); return r.json(); }
+
+// ── Page router ──────────────────────────────────────────
+function showPage(page) {
+  document.getElementById('page-dashboard').classList.toggle('hidden', page!=='dashboard');
+  document.getElementById('page-form').classList.toggle('hidden', page!=='form');
+  document.getElementById('page-plan').classList.toggle('hidden', page!=='plan');
+  document.querySelectorAll('.nav-links button').forEach(b => b.classList.remove('active'));
+  if (page==='dashboard') { document.getElementById('nav-dashboard').classList.add('active'); loadDashboard(); }
+  if (page==='form') { document.getElementById('nav-newpatient').classList.add('active'); initForm(); }
+}
+
+// ═══════════════════════════════════════════════════════════
+//  DASHBOARD
+// ═══════════════════════════════════════════════════════════
+async function loadDashboard() {
+  try {
+    patients = await apiGet('/api/patients/');
+    document.getElementById('stat-total').textContent = patients.length;
+    document.getElementById('stat-genetic').textContent = patients.filter(p => (p.genetic_markers||[]).length>0).length;
+    document.getElementById('stat-poly').textContent = patients.filter(p => (p.current_medications||[]).length>1).length;
+    document.getElementById('stat-status').textContent = patients.length > 0 ? 'Active' : '—';
+    renderPatientList();
+  } catch(e) { console.error(e); }
+}
+
+function renderPatientList() {
+  const el = document.getElementById('patient-list');
+  if (patients.length === 0) {
+    el.innerHTML = `<div class="empty"><div class="icon">🩺</div><h3>No Patients Yet</h3><p>Add your first patient to start</p><button class="btn btn-primary" onclick="showPage('form')">+ Add Patient</button></div>`;
+    return;
+  }
+  el.innerHTML = '<div class="patient-grid">' + patients.map((p,i) => `
+    <div class="patient-card fade-in" style="animation-delay:${i*0.04}s" onclick="viewPlan(${p.id})">
+      <div class="p-name">${esc(p.name)}</div>
+      <div class="p-meta">${p.age}y • ${p.sex} • ${p.blood_type||'N/A'} • ID #${p.id}</div>
+      <div class="p-complaint">${esc(p.chief_complaint)}</div>
+      <div style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:0.7rem">
+        ${(p.medical_history||[]).slice(0,3).map(h=>`<span class="badge badge-cyan">${esc(h)}</span>`).join('')}
+        ${(p.allergies||[]).map(a=>`<span class="badge badge-red">⚠ ${esc(a)}</span>`).join('')}
+      </div>
+      <div class="p-actions">
+        <button class="btn btn-primary btn-sm" onclick="event.stopPropagation();genPlan(${p.id})">🧠 Generate Plan</button>
+        <button class="btn btn-outline btn-sm" onclick="event.stopPropagation();viewPlan(${p.id})">📄 View</button>
+        <button class="btn btn-danger btn-sm" onclick="event.stopPropagation();delPatient(${p.id})">🗑</button>
+      </div>
+    </div>`).join('') + '</div>';
+}
+
+async function delPatient(id) {
+  if (!confirm('Delete this patient?')) return;
+  try { await apiDelete(`/api/patients/${id}`); patients = patients.filter(p=>p.id!==id); renderPatientList(); toast('Patient deleted'); loadDashboard(); } catch { toast('Delete failed','error'); }
+}
+
+// ═══════════════════════════════════════════════════════════
+//  PATIENT FORM
+// ═══════════════════════════════════════════════════════════
+function initForm() {
+  formStep = 0; updateSteps();
+  // Build lab fields
+  const lf = document.getElementById('lab-fields');
+  lf.innerHTML = LAB_FIELDS.map(([k,ph])=>`<div class="form-group"><label>${k}</label><input type="number" step="0.1" id="lab-${k}" placeholder="${ph}"></div>`).join('');
+  // Build genetic quick buttons
+  const gq = document.getElementById('genetic-quick');
+  gq.innerHTML = GENETIC_QUICK.map(m=>`<button class="btn btn-outline btn-sm" onclick="addQuickGenetic('${m}')">+ ${m}</button>`).join('');
+}
+
+function goStep(n) { formStep = n; updateSteps(); }
+function nextStep() { if (formStep < 3) { formStep++; updateSteps(); } }
+function prevStep() { if (formStep > 0) { formStep--; updateSteps(); } }
+
+function updateSteps() {
+  for (let i=0;i<4;i++) document.getElementById(`step-${i}`).classList.toggle('hidden', i!==formStep);
+  document.querySelectorAll('.step-dot').forEach((d,i) => { d.className = 'step-dot' + (i===formStep?' active':i<formStep?' done':''); });
+  document.getElementById('btn-prev').disabled = formStep===0;
+  document.getElementById('btn-next').classList.toggle('hidden', formStep===3);
+  document.getElementById('btn-submit').classList.toggle('hidden', formStep!==3);
+}
+
+// Tag system
+function tagKey(e, field) {
+  if (e.key==='Enter'||e.key===',') { e.preventDefault(); addTag(field); }
+}
+function addTag(field) {
+  const input = document.getElementById(`ti-${field}`);
+  const val = input.value.trim().replace(',','');
+  if (val && !tags[field].includes(val)) { tags[field].push(val); renderTags(field); }
+  input.value = '';
+}
+function removeTag(field, idx) { tags[field].splice(idx,1); renderTags(field); }
+function renderTags(field) {
+  const wrap = document.getElementById(`tw-${field}`);
+  const input = wrap.querySelector('input');
+  wrap.querySelectorAll('.tag').forEach(t=>t.remove());
+  tags[field].forEach((t,i) => {
+    const span = document.createElement('span');
+    span.className = 'tag';
+    span.innerHTML = `${esc(t)}<button onclick="removeTag('${field}',${i})">×</button>`;
+    wrap.insertBefore(span, input);
+  });
+}
+function addQuickGenetic(marker) {
+  if (!tags.genetic.includes(marker)) { tags.genetic.push(marker); renderTags('genetic'); }
+}
+
+function loadDemo(idx) {
+  const d = DEMOS[idx];
+  document.getElementById('f-name').value = d.name;
+  document.getElementById('f-age').value = d.age;
+  document.getElementById('f-sex').value = d.sex;
+  document.getElementById('f-weight').value = d.weight;
+  document.getElementById('f-height').value = d.height;
+  document.getElementById('f-blood').value = d.blood_type;
+  document.getElementById('f-complaint').value = d.chief_complaint;
+  tags.history = [...d.medical_history]; renderTags('history');
+  tags.meds = [...d.current_medications]; renderTags('meds');
+  tags.allergies = [...d.allergies]; renderTags('allergies');
+  tags.genetic = [...d.genetic_markers]; renderTags('genetic');
+  LAB_FIELDS.forEach(([k])=>{ const el=document.getElementById(`lab-${k}`); if(el) el.value = d.lab_results[k]||''; });
+  document.getElementById('f-smoking').value = String(d.lifestyle.smoking);
+  document.getElementById('f-alcohol').value = d.lifestyle.alcohol;
+  document.getElementById('f-exercise').value = d.lifestyle.exercise;
+  document.getElementById('f-diet').value = d.lifestyle.diet;
+  toast(`Loaded: ${d.name}`);
+}
+
+async function submitPatient() {
+  const name = document.getElementById('f-name').value;
+  const age = document.getElementById('f-age').value;
+  const complaint = document.getElementById('f-complaint').value;
+  if (!name||!age||!complaint) { toast('Fill Name, Age & Chief Complaint','error'); return; }
+
+  const labResults = {};
+  LAB_FIELDS.forEach(([k])=>{ const v = document.getElementById(`lab-${k}`).value; if(v) labResults[k]=parseFloat(v); });
+
+  const payload = {
+    name, age: parseInt(age), sex: document.getElementById('f-sex').value,
+    weight: document.getElementById('f-weight').value,
+    height: document.getElementById('f-height').value,
+    blood_type: document.getElementById('f-blood').value,
+    chief_complaint: complaint,
+    medical_history: tags.history, current_medications: tags.meds,
+    allergies: tags.allergies, genetic_markers: tags.genetic,
+    lab_results: labResults,
+    lifestyle: {
+      smoking: document.getElementById('f-smoking').value==='true',
+      alcohol: document.getElementById('f-alcohol').value,
+      exercise: document.getElementById('f-exercise').value,
+      diet: document.getElementById('f-diet').value
+    }
+  };
+
+  try {
+    const res = await apiPost('/api/patients/', payload);
+    toast('Patient created!');
+    viewPlan(res.id);
+  } catch(e) { toast('Save failed: '+e.message,'error'); }
+}
+
+// ═══════════════════════════════════════════════════════════
+//  TREATMENT PLAN
+// ═══════════════════════════════════════════════════════════
+async function viewPlan(patientId) {
+  currentPatientId = patientId;
+  showPage('plan');
+  document.querySelectorAll('.nav-links button').forEach(b=>b.classList.remove('active'));
+
+  try {
+    const patient = await apiGet(`/api/patients/${patientId}`);
+    renderPatientHeader(patient);
+
+    const history = await apiGet(`/api/treatment/history/${patientId}`);
+    if (history.length > 0) {
+      currentPlan = history[0].plan_data || history[0];
+      renderPlan();
+    } else {
+      document.getElementById('plan-tabs-container').classList.add('hidden');
+      document.getElementById('plan-empty').classList.remove('hidden');
+      document.getElementById('plan-empty').innerHTML = `<div class="empty"><div class="icon">📋</div><h3>No Treatment Plan Yet</h3><p>Generate an AI-powered personalized treatment plan</p><button class="btn btn-primary btn-lg" onclick="genPlan(${patientId})">🧠 Generate Treatment Plan</button></div>`;
+    }
+  } catch(e) { toast('Failed to load','error'); }
+}
+
+function renderPatientHeader(p) {
+  document.getElementById('plan-patient-header').innerHTML = `
+    <div class="card fade-in" style="margin-bottom:1.5rem">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:1rem">
+        <div>
+          <h2 style="margin-bottom:0.2rem">${esc(p.name)}</h2>
+          <div style="color:var(--text-muted);font-size:0.83rem;margin-bottom:0.4rem">${p.age}y • ${p.sex} • ${p.weight||'-'}kg • ${p.height||'-'}cm • ${p.blood_type||'N/A'}</div>
+          <div style="color:var(--text-secondary);font-size:0.88rem"><strong>Chief Complaint:</strong> ${esc(p.chief_complaint)}</div>
+          <div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:0.7rem">
+            ${(p.medical_history||[]).map(h=>`<span class="badge badge-cyan">${esc(h)}</span>`).join('')}
+            ${(p.allergies||[]).map(a=>`<span class="badge badge-red">⚠ ${esc(a)}</span>`).join('')}
+            ${(p.genetic_markers||[]).map(g=>`<span class="badge badge-purple">🧬 ${esc(g)}</span>`).join('')}
+          </div>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-primary" onclick="genPlan(${p.id})">🧠 Generate Plan</button>
+          <button class="btn btn-outline" onclick="showPage('dashboard')">← Dashboard</button>
+        </div>
+      </div>
+    </div>`;
+}
+
+async function genPlan(patientId) {
+  currentPatientId = patientId;
+  document.getElementById('loading-overlay').classList.remove('hidden');
+  try {
+    currentPlan = await apiPost(`/api/treatment/generate/${patientId}`, {});
+    toast('Treatment plan generated!');
+    // Make sure we're on the plan page
+    document.getElementById('page-dashboard').classList.add('hidden');
+    document.getElementById('page-form').classList.add('hidden');
+    document.getElementById('page-plan').classList.remove('hidden');
+    // Re-render header if needed
+    if (!document.getElementById('plan-patient-header').innerHTML) {
+      const patient = await apiGet(`/api/patients/${patientId}`);
+      renderPatientHeader(patient);
+    }
+    renderPlan();
+  } catch(e) { toast('Generation failed','error'); console.error(e); }
+  document.getElementById('loading-overlay').classList.add('hidden');
+}
+
+let activeTab = 'overview';
+const TABS = [
+  {id:'overview',label:'📋 Plan Overview'},{id:'summary',label:'👤 Clinical Summary'},
+  {id:'medications',label:'💊 Medications'},{id:'interactions',label:'⚠️ Safety'},
+  {id:'outcomes',label:'📈 Outcomes'},{id:'monitoring',label:'🔬 Monitoring'},
+  {id:'patient',label:'🤝 Patient Guide'},{id:'references',label:'📚 Evidence'}
+];
+
+function renderPlan() {
+  if (!currentPlan) return;
+  document.getElementById('plan-tabs-container').classList.remove('hidden');
+  document.getElementById('plan-empty').classList.add('hidden');
+
+  // Tabs
+  document.getElementById('plan-tabs').innerHTML = TABS.map(t =>
+    `<button class="tab ${activeTab===t.id?'active':''}" onclick="switchTab('${t.id}')">${t.label}</button>`
+  ).join('');
+
+  const el = document.getElementById('plan-content');
+  const p = currentPlan;
+
+  if (activeTab === 'overview') {
+    el.innerHTML = `
+      <div class="card fade-in" style="margin-bottom:1.25rem;border-left:4px solid var(--accent-cyan)">
+        <h3 style="margin-bottom:0.75rem;display:flex;align-items:center;gap:8px">
+          🩺 Diagnosis & Risk Stratification
+        </h3>
+        <div style="margin-bottom:1rem">
+          <div style="font-size:0.75rem;color:var(--text-muted);margin-bottom:3px;text-transform:uppercase;letter-spacing:0.04em">Working Diagnosis</div>
+          <p style="color:var(--text-primary);font-size:1.1rem;font-weight:600">${esc(p.diagnosis || p.diagnosis_summary || '')}</p>
+        </div>
+        <div>
+          <div style="font-size:0.75rem;color:var(--text-muted);margin-bottom:3px;text-transform:uppercase;letter-spacing:0.04em">Risk Assessment</div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span class="badge badge-${(p.risk_assessment || '').toLowerCase().includes('high') ? 'red' : (p.risk_assessment || '').toLowerCase().includes('moderate') ? 'amber' : 'green'}">
+              ${esc(p.risk_assessment || 'Pending')}
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card fade-in" style="margin-bottom:1.1rem">
+        <h3 style="margin-bottom:0.7rem;display:flex;align-items:center;gap:8px">🎯 Treatment Strategy</h3>
+        <p style="color:var(--text-secondary);margin-bottom:1rem;line-height:1.6;font-style:italic">
+          "${esc(p.treatment_plan?.rationale || '')}"
+        </p>
+        <div style="font-size:0.8rem;color:var(--text-muted);margin-bottom:0.5rem">Core Objectives:</div>
+        <ul style="list-style:none;padding:0">
+          ${(p.treatment_goals || []).map(g => `<li style="padding:7px 0;border-bottom:1px solid var(--border-color);color:var(--text-secondary);display:flex;gap:7px"><span style="color:var(--accent-green)">✓</span>${esc(g)}</li>`).join('')}
+        </ul>
+      </div>
+
+      <div class="risk-grid" style="margin-bottom:1.1rem">
+        <div class="card fade-in">
+          <h4 style="margin-bottom:0.8rem;color:var(--accent-cyan);font-size:0.9rem">🏃 Lifestyle & Non-Pharma</h4>
+          <ul style="list-style:none;padding:0">
+            ${(p.non_pharmacological || []).map(n => `<li style="padding:6px 0;border-bottom:1px solid var(--border-color);color:var(--text-secondary);font-size:0.85rem">• ${esc(n)}</li>`).join('')}
+          </ul>
+        </div>
+        <div class="card fade-in">
+          <h4 style="margin-bottom:0.8rem;color:var(--accent-purple);font-size:0.9rem">⚡ Special Considerations</h4>
+          ${(p.special_considerations || []).map(s => `<div style="padding:7px 10px;margin-bottom:0.4rem;background:rgba(139,92,246,0.06);border-radius:8px;color:var(--text-secondary);font-size:0.82rem">• ${esc(s)}</div>`).join('')}
+        </div>
+      </div>`;
+  }
+  else if (activeTab === 'summary') {
+    el.innerHTML = `
+      <div class="card fade-in" style="margin-bottom:1.25rem">
+        <h3 style="margin-bottom:1rem">👤 Integrated Patient Summary</h3>
+        <div style="color:var(--text-secondary);line-height:1.8;white-space:pre-wrap;font-size:1rem">
+          ${esc(p.patient_summary || '')}
+        </div>
+      </div>
+      
+      <div class="card fade-in">
+        <h3 style="margin-bottom:1rem">👨‍⚕️ Specialist Referrals</h3>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          ${(p.specialist_referrals || []).map(ref => `
+            <div style="padding:12px 15px;background:var(--bg-glass);border-radius:10px;display:flex;align-items:center;gap:12px;border:1px solid var(--border-color)">
+              <span style="font-size:1.1rem">🏥</span>
+              <span style="color:var(--text-primary);font-size:0.9rem">${esc(ref)}</span>
+            </div>`).join('')}
+        </div>
+      </div>`;
+  }
+  else if (activeTab === 'medications') {
+    el.innerHTML = `<h3 style="margin-bottom:1rem">💊 Pharmacological Treatment (${(p.pharmacological||[]).length} medications)</h3>` +
+      (p.pharmacological||[]).map(d => `
+        <div class="drug-card fade-in">
+          <h4>💊 ${esc(d.drug)} ${d.evidence_level?`<span class="badge badge-green">Level ${d.evidence_level}</span>`:''}</h4>
+          <div class="drug-detail">
+            <div class="drug-detail-item"><div class="label">Dose</div><div class="value">${esc(d.dose||'')}</div></div>
+            <div class="drug-detail-item"><div class="label">Route</div><div class="value">${esc(d.route||'')}</div></div>
+            <div class="drug-detail-item"><div class="label">Frequency</div><div class="value">${esc(d.frequency||'')}</div></div>
+            <div class="drug-detail-item"><div class="label">Duration</div><div class="value">${esc(d.duration||'')}</div></div>
+          </div>
+          ${d.rationale?`<div style="margin-top:0.7rem;padding:7px 11px;background:rgba(6,182,212,0.04);border-radius:8px;font-size:0.83rem;color:var(--text-secondary);line-height:1.6"><strong style="color:var(--accent-cyan)">Rationale:</strong> ${esc(d.rationale)}</div>`:''}
+        </div>`).join('');
+  }
+  else if (activeTab === 'interactions') {
+    const ints = p.drug_interactions || [];
+    if (ints.length === 0) {
+      el.innerHTML = `<div class="card fade-in" style="text-align:center;padding:2rem"><div style="font-size:2rem;margin-bottom:0.4rem">✅</div><h4 style="color:var(--accent-green)">No Significant Interactions Detected</h4><p style="color:var(--text-muted);font-size:0.88rem">All medications appear safe together</p></div>`;
+    } else {
+      el.innerHTML = `<h3 style="margin-bottom:1rem">⚠️ Drug Interaction Analysis</h3>` +
+        ints.map(inter => `
+          <div class="int-card int-${(inter.severity||'moderate').toLowerCase()} fade-in">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.4rem">
+              <h4 style="font-size:0.95rem">${esc((inter.drug_pair||[])[0]||'')} ↔ ${esc((inter.drug_pair||[])[1]||'')}</h4>
+              <span class="badge badge-${(inter.severity||'').toLowerCase()==='major'?'red':(inter.severity||'').toLowerCase()==='moderate'?'amber':'green'}">${esc(inter.severity||'')}</span>
+            </div>
+            <p style="color:var(--text-secondary);font-size:0.85rem;margin-bottom:0.4rem">${esc(inter.description||'')}</p>
+            ${inter.mechanism?`<p style="color:var(--text-muted);font-size:0.78rem;margin-bottom:0.4rem"><strong>Mechanism:</strong> ${esc(inter.mechanism)}</p>`:''}
+            <div style="padding:7px 11px;background:rgba(6,182,212,0.04);border-radius:8px;font-size:0.83rem;color:var(--accent-cyan)">💡 <strong>Recommendation:</strong> ${esc(inter.recommendation||'')}</div>
+          </div>`).join('');
+    }
+  }
+  else if (activeTab === 'outcomes') {
+    const o = p.outcome_predictions || {};
+    let html = '<h3 style="margin-bottom:1rem">📈 Outcome Predictions</h3>';
+
+    // Adherence bar
+    if (o.adherence_probability) {
+      const clr = o.adherence_probability > 70 ? 'var(--accent-green)' : 'var(--accent-amber)';
+      html += `<div class="card fade-in" style="margin-bottom:1.1rem"><h4 style="font-size:0.88rem;color:var(--text-muted);margin-bottom:0.7rem">Treatment Adherence Probability</h4>
+        <div style="display:flex;align-items:center;gap:1rem"><div style="font-size:2.2rem;font-weight:700;color:${clr}">${o.adherence_probability}%</div>
+        <div class="progress-bar"><div class="progress-fill" style="width:${o.adherence_probability}%;background:var(--gradient-primary)"></div></div></div></div>`;
+    }
+
+    // Charts
+    if (o.timeline && o.timeline.length) {
+      o.timeline.forEach((t, idx) => {
+        const canvasId = `chart-${idx}`;
+        html += `<div class="chart-wrap fade-in"><h4>${esc(t.metric)} <span style="font-size:0.75rem;color:var(--text-muted);font-weight:400">Target: ${t.target} ${t.unit}</span></h4><canvas id="${canvasId}"></canvas></div>`;
+      });
+    }
+
+    // Risk + QoL
+    if (o.risk_reduction || o.quality_of_life) {
+      html += '<div class="risk-grid">';
+      if (o.risk_reduction) {
+        html += `<div class="risk-box"><h4>🫀 Risk Reduction</h4>${Object.entries(o.risk_reduction).map(([k,v])=>`<div class="risk-row"><span class="risk-label">${k.replace(/_/g,' ')}</span><span class="risk-value">${esc(String(v))}</span></div>`).join('')}</div>`;
+      }
+      if (o.quality_of_life) {
+        html += `<div class="risk-box"><h4>🌟 Quality of Life</h4>${Object.entries(o.quality_of_life).map(([k,v])=>`<div class="risk-row"><span class="risk-label">${k.replace(/_/g,' ')}</span><span class="risk-value">${esc(String(v))}</span></div>`).join('')}</div>`;
+      }
+      html += '</div>';
+    }
+
+    el.innerHTML = html;
+
+    // Render charts after DOM update
+    if (o.timeline) {
+      setTimeout(() => {
+        const colors = ['#06b6d4','#8b5cf6','#10b981','#f59e0b'];
+        o.timeline.forEach((t, idx) => {
+          const canvas = document.getElementById(`chart-${idx}`);
+          if (!canvas) return;
+          new Chart(canvas, {
+            type: 'line',
+            data: {
+              labels: ['Baseline','3 Months','6 Months','12 Months'],
+              datasets: [{
+                label: t.metric,
+                data: [t.baseline, t.month_3, t.month_6, t.month_12],
+                borderColor: colors[idx%4],
+                backgroundColor: colors[idx%4]+'33',
+                borderWidth: 3, fill: true, tension: 0.4,
+                pointRadius: 6, pointBackgroundColor: colors[idx%4],
+              }]
+            },
+            options: {
+              responsive: true,
+              plugins: {
+                legend: { display: false },
+                annotation: {}
+              },
+              scales: {
+                x: { ticks: { color: '#94a3b8' }, grid: { color: 'rgba(255,255,255,0.04)' } },
+                y: { ticks: { color: '#94a3b8' }, grid: { color: 'rgba(255,255,255,0.04)' } }
+              }
+            }
+          });
+        });
+      }, 100);
+    }
+  }
+  else if (activeTab === 'patient') {
+    el.innerHTML = `
+      <div class="card fade-in" style="background:var(--gradient-primary);color:white;border:none;margin-bottom:1.5rem">
+        <div style="display:flex;align-items:center;gap:15px;margin-bottom:0.8rem">
+          <div style="width:36px;height:36px;background:rgba(255,255,255,0.2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.3rem">🤝</div>
+          <h3 style="color:white;margin:0">Patient-Friendly Explanation</h3>
+        </div>
+        <p style="opacity:0.9;line-height:1.6;font-size:1rem">
+          Clear, simple language to help you understand your health journey.
+        </p>
+      </div>
+
+      <div class="card fade-in" style="padding:1.8rem;line-height:1.8">
+        <div style="white-space:pre-wrap;color:var(--text-primary);font-size:1rem">
+          ${esc(p.patient_friendly_summary || '')}
+        </div>
+        
+        <div style="margin-top:1.8rem;padding:1.2rem;background:rgba(245,158,11,0.05);border:1px solid rgba(245,158,11,0.2);border-radius:12px">
+          <h4 style="color:#f59e0b;margin-bottom:0.6rem;display:flex;align-items:center;gap:8px">
+            🚩 When to Call Your Doctor
+          </h4>
+          <p style="color:var(--text-secondary);font-size:0.88rem">
+            If you experience any chest pain, severe allergic reaction, extreme dizziness, 
+            or symptoms that worry you, please contact your healthcare provider immediately.
+          </p>
+        </div>
+      </div>`;
+  }
+  else if (activeTab === 'monitoring') {
+    el.innerHTML = `<h3 style="margin-bottom:1rem">🔬 Monitoring Protocol</h3>
+      <div class="table-wrap"><table><thead><tr><th>Test</th><th>Frequency</th><th>Target</th><th>Rationale</th></tr></thead><tbody>
+      ${(p.monitoring_protocol||[]).map(m=>`<tr><td style="font-weight:500">${esc(m.test||'')}</td><td><span class="badge badge-cyan">${esc(m.frequency||'')}</span></td><td style="color:var(--accent-green)">${esc(m.target_value||'')}</td><td style="color:var(--text-muted);font-size:0.78rem">${esc(m.rationale||'')}</td></tr>`).join('')}
+      </tbody></table></div>`;
+  }
+  else if (activeTab === 'references') {
+    el.innerHTML = `<h3 style="margin-bottom:1rem">📚 Evidence & Literature</h3>` +
+      (p.literature_references||[]).map(r => `
+        <div class="ref-card fade-in">
+          <h4>${esc(r.title||'')}</h4>
+          <div class="ref-meta">${esc(r.journal||'')} • ${r.year||''} • PMID: ${r.pmid||''}</div>
+          <p>${esc(r.abstract||'')}</p>
+          ${r.url&&r.url!=='#'?`<a href="${r.url}" target="_blank">View on PubMed →</a>`:''}
+        </div>`).join('');
+  }
+}
+
+function switchTab(tab) { activeTab = tab; renderPlan(); }
+
+function esc(s) { if (!s) return ''; const d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+
+// ── Init ─────────────────────────────────────────────────
+document.addEventListener('DOMContentLoaded', () => {
+  showPage('dashboard');
+  initForm();
+});
+</script>
+</body>
+</html>
